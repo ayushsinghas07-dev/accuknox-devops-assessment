@@ -15,7 +15,7 @@ permissions:
 
 env:
   IMAGE_NAME: wisecow
-  DOCKER_CONTEXT: wisecow
+  BUILD_CONTEXT: wisecow
   K8S_MANIFEST_DIR: wisecow/k8s
   K8S_NAMESPACE: wisecow
   K8S_DEPLOYMENT: wisecow
@@ -122,8 +122,8 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
-          context: ${{ env.DOCKER_CONTEXT }}
-          file: ${{ env.DOCKER_CONTEXT }}/Dockerfile
+          context: ${{ env.BUILD_CONTEXT }}
+          file: ${{ env.BUILD_CONTEXT }}/Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: |
             ${{ steps.meta.outputs.image_ref }}
