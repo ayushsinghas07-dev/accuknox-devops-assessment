@@ -64,6 +64,9 @@ jobs:
               print(f"OK: {path}")
           PY
 
+      - name: Normalize shell script line endings
+        run: sed -i 's/\r$//' wisecow/wisecow.sh
+
       - name: Validate Wisecow shell script
         run: bash -n wisecow/wisecow.sh
 
